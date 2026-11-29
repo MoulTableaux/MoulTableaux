@@ -102,4 +102,362 @@ main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:0 20px 90px}
 .btn.dl{background:var(--blue);border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
 .btn.dl:hover{box-shadow:1px 1px 0 var(--red)}
 .btn.add{background:var(--card);color:var(--blue);border-color:var(--blue);box-shadow:3px 3px 0 var(--blue)}
-.btn.add:hover{box-shadow:1px 
+.btn.add:hover{box-shadow:1px 1px 0 var(--blue)}
+.btn.add.on{background:var(--blue);color:#fff;border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
+.btn.add.on:hover{box-shadow:1px 1px 0 var(--red)}
+/* ===== Panier flottant ===== */
+.cart-float{position:fixed;left:18px;bottom:18px;z-index:50;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;border:2px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;transition:transform .2s}
+.cart-float:hover{transform:scale(1.08)}
+.cart-float svg{width:24px;height:24px}
+.cart-badge{position:absolute;top:-2px;right:-2px;width:20px;height:20px;display:none;place-items:center;border-radius:50%;background:var(--blue);color:#fff;font-size:.65rem;font-weight:700;border:2px solid var(--red)}
+.cart-badge.show{display:grid}
+/* ===== Panier panel ===== */
+.cart-panel{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;display:none;background:rgba(31,29,26,.93)}
+.cart-panel.open{display:flex;align-items:center;justify-content:center}
+.cart-inner{width:min(92vw,460px);max-height:85vh;display:flex;flex-direction:column;background:var(--card);border:3px solid var(--blue);box-shadow:8px 8px 0 var(--red)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:2px dashed var(--red)}
+.cart-head h3{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:.85rem;letter-spacing:.06em}
+.cart-head .cnt{font-size:.75rem;color:var(--muted);font-weight:700}
+.cart-close{background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--ink);line-height:1;padding:0}
+.cart-list{flex:1;overflow-y:auto;padding:10px 18px;min-height:80px}
+.cart-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart-item:last-child{border-bottom:none}
+.cart-item img{width:50px;height:50px;object-fit:cover;border:2px solid var(--line);flex-shrink:0}
+.cart-info{flex:1;min-width:0;text-align:left}
+.cart-info b{display:block;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-info small{color:var(--muted);font-size:.7rem}
+.cart-rm{background:var(--red);color:#fff;border:none;width:26px;height:26px;border-radius:50%;font-size:1rem;cursor:pointer;display:grid;place-items:center;flex-shrink:0;line-height:1;padding:0}
+.cart-empty{text-align:center;color:var(--muted);padding:30px 0;font-size:.88rem}
+.cart-foot{padding:14px 18px;border-top:2px dashed var(--red);display:flex;flex-direction:column;gap:8px}
+.cart-foot .btn{width:100%}
+/* ===== Footer / WhatsApp / Lightbox ===== */
+footer{margin-top:auto;background:var(--blue);color:#fff;text-align:center;padding:22px 20px 26px;font-size:.78rem;line-height:1.9}
+footer a{color:var(--orange);font-weight:700}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#25d366;color:#fff;border:2px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:28px;height:28px}
+.lb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;background:rgba(31,29,26,.93)}
+.lb.open{display:flex}
+.lb img{max-width:min(92vw,560px);max-height:68vh;background:#fff;padding:10px}
+.lb .close{position:absolute;top:8px;right:20px;color:#fff;font-size:2.6rem;line-height:1;cursor:pointer}
+/* ===== Mobile ===== */
+@media (max-width:760px){
+  header{padding:12px 14px 4px}
+  .logo img{height:78px}
+  .back,.socials a{width:38px;height:38px}
+  main{padding:0 12px 90px}
+  .hero{padding:10px 6px 4px}
+  .chips span{font-size:.68rem;padding:4px 9px}
+  .stamps{grid-template-columns:repeat(2,1fr);gap:18px 12px;padding:6px 2px}
+  .paper{--g:12px;--d:9px}
+  .in{padding:7px 7px 8px;gap:7px}
+  .den{top:11px;left:11px;font-size:.6rem;padding:2px 5px}
+  .band{padding:6px 4px}
+  .band b{font-size:.62rem;letter-spacing:.06em}
+  .band .ar{font-size:.85rem}
+  .band small{display:none}
+  .prints{grid-template-columns:repeat(2,1fr);gap:26px 14px;padding:12px 4px}
+  .print{padding:10px}
+  .tape{width:64px;height:20px;top:-9px}
+  .tag{font-size:.72rem;padding:4px 9px;top:-10px;left:-8px}
+  .meta{margin-top:8px}
+  .price{font-size:.9rem}
+  .btns .btn{font-size:.66rem;padding:8px 3px;box-shadow:2px 2px 0 var(--blue);gap:3px}
+  .btn.dl{box-shadow:2px 2px 0 var(--red)}
+  .btn.add{box-shadow:2px 2px 0 var(--blue)}
+  .btn.add.on{box-shadow:2px 2px 0 var(--red)}
+  .cart-float{width:48px;height:48px;left:12px;bottom:12px}
+  .cart-float svg{width:20px;height:20px}
+  .cart-inner{max-height:90vh}
+  .ticket{padding:20px 14px}
+}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs">
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+  </symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+  </symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </symbol>
+</svg>
+<div class="topbar" id="topbar"></div>
+<header>
+  <a href="#" class="back" id="back" aria-label="Retour">&#8249;</a>
+  <a href="#" class="logo"><img src="logo.png" alt="Moul Tableaux"></a>
+  <nav class="socials">
+    <a data-ig href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+    <a data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>
+  © <span id="year"></span> Moul Tableaux · Maroc 🇲🇦 · Personnalisation sur demande
+  <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a> · <a data-ig href="#" target="_blank" rel="noopener">Instagram</a>
+</footer>
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<a class="cart-float" id="cartFloat" aria-label="Panier">
+  <svg><use href="#i-bag"/></svg>
+  <span class="cart-badge" id="cartBadge">0</span>
+</a>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-inner">
+    <div class="cart-head">
+      <h3>Mon Panier</h3>
+      <span class="cnt" id="cartCnt">0 designs</span>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-foot">
+      <button class="btn" id="cartSend">Commander via WhatsApp</button>
+      <button class="btn alt" id="cartClear">Vider le panier</button>
+    </div>
+  </div>
+</div>
+<div class="lb" id="lb">
+  <span class="close" id="lbClose">&times;</span>
+  <img id="lbImg" alt="">
+  <button class="btn dl" id="lbDl"><svg><use href="#i-dl"/></svg> Télécharger</button>
+</div>
+<script>
+/* ===== 1) MA3LOMAT DYALEK ===== */
+const CONFIG = {
+  brand: "Moul Tableaux",
+  whatsapp: "212623391688",
+  instagram: "https://www.instagram.com/moultableaux",
+  prix: "30 dh",
+  folder: "image",
+  exts: ["jpeg","jpg","png","webp","JPG","JPEG","PNG"],
+  slogan: "Tes murs, ton <em>style</em>.",
+  slogan_ar: "حيطك، ستايلك.",
+  bandeau: ["Livraison partout au Maroc","Paiement à la livraison","Tableaux personnalisés sur demande"]
+};
+/* ===== 2) COLLECTIONS ===== */
+const COLLECTIONS = [
+  { id:"anime",    titre:"Anime",            ar:"أنمي و رسوم",       count:100 },
+  { id:"football", titre:"Football & Sport", ar:"كرة القدم و رياضة", count:100 },
+  { id:"gaming",   titre:"Gaming",           ar:"ألعاب فيديو",       count:100 },
+  { id:"cars",     titre:"Cars & Bikes",     ar:"سيارات و دراجات",   count:100 },
+  { id:"quotes",   titre:"Quotes & Vibes",   ar:"عبارات و تحفيز",    count:100 },
+  { id:"girls",    titre:"For Girls",        ar:"للبنات",            count:100 }
+];
+/* ===== 3) HELPERS ===== */
+const app = document.getElementById('app');
+let CUR = null;
+const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const pad = n => String(n).padStart(2,'0');
+const path = (id,n,ext) => `${CONFIG.folder}/${id}/${n}.${ext}`;
+const abs = p => new URL(p, location.href).href;
+const wa = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const WA = '<svg><use href="#i-wa"/></svg>';
+const DL_ICON = '<svg><use href="#i-dl"/></svg>';
+const PLUS_ICON = '<svg><use href="#i-plus"/></svg>';
+const picture = (c,n,alt) => `<img data-c="${esc(c.id)}" data-n="${n}" data-i="0" src="${esc(path(c.id,n,CONFIG.exts[0]))}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="nextExt(this)">`;
+function nextExt(el){
+  const i = +el.dataset.i + 1;
+  if (i < CONFIG.exts.length){ el.dataset.i = i; el.src = path(el.dataset.c, el.dataset.n, CONFIG.exts[i]); return; }
+  const p = el.closest('.print');
+  if (!p){ el.remove(); return; }
+  const g = p.parentNode; p.remove();
+  if (!g.querySelector('.print')) g.innerHTML = '<p class="empty">Bientôt disponible 🎨 — contactez-nous sur WhatsApp</p>';
+}
+const sec = (t, ar, sub) => `<div class="sec"><h2>${esc(t)}<span class="ar">${esc(ar)}</span></h2></div>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}`;
+const ticket = () => `<section class="ticket">
+  <h3>Tableau personnalisé</h3>
+  <span class="ar">بغيتي طابلو بتصميم خاص ولا بصورتك؟ صيفط لينا فـ واتساب 🎨</span>
+  <a class="btn" href="${esc(wa(`Salam ${CONFIG.brand} 👋 bghit tableau personnalisé b tswira / design dyali.`))}" target="_blank" rel="noopener">${WA} Commander sur mesure</a>
+</section>`;
+/* ===== 4) PANIER ===== */
+let CART = [];
+try { CART = JSON.parse(localStorage.getItem('mt_cart') || '[]'); } catch(e) { CART = []; }
+function saveCart(){ try { localStorage.setItem('mt_cart', JSON.stringify(CART)); } catch(e){} renderCartBadge(); }
+function cartHas(cId, n){ return CART.some(i => i.id === cId && i.n === n); }
+function addToCart(cId, n, src, titre){
+  if (cartHas(cId, n)) return;
+  CART.push({ id:cId, n:Number(n), src:src, titre:titre });
+  saveCart(); updateAddBtns(); renderCartPanel();
+}
+function removeFromCart(idx){ CART.splice(idx,1); saveCart(); updateAddBtns(); renderCartPanel(); }
+function clearCart(){ CART = []; saveCart(); updateAddBtns(); renderCartPanel(); }
+function renderCartBadge(){
+  const b = document.getElementById('cartBadge');
+  if (!b) return;
+  b.textContent = CART.length;
+  b.classList.toggle('show', CART.length > 0);
+}
+function updateAddBtns(){
+  if (!CUR) return;
+  document.querySelectorAll('.print').forEach(p => {
+    const btn = p.querySelector('.add'); if (!btn) return;
+    const inCart = cartHas(CUR.id, p.dataset.n);
+    btn.innerHTML = inCart ? '✓ Ajouté' : PLUS_ICON + ' Ajouter';
+    btn.classList.toggle('on', inCart);
+  });
+}
+function renderCartPanel(){
+  const list = document.getElementById('cartList');
+  const cnt  = document.getElementById('cartCnt');
+  const send = document.getElementById('cartSend');
+  if (!list) return;
+  if (CART.length === 0){
+    list.innerHTML = '<p class="cart-empty">Ton panier est vide 🎨<br>Sélectionne tes designs 👇</p>';
+  } else {
+    list.innerHTML = CART.map((item,i) => `
+      <div class="cart-item">
+        <img src="${esc(item.src)}" alt="" loading="lazy">
+        <div class="cart-info">
+          <b>${esc(item.titre)} #${item.n}</b>
+          <small>${esc(CONFIG.prix)}</small>
+        </div>
+        <button class="cart-rm" data-idx="${i}">&times;</button>
+      </div>`).join('');
+  }
+  if (cnt)  cnt.textContent = `${CART.length} design${CART.length>1?'s':''}`;
+  if (send) send.textContent = `Commander (${CART.length}) via WhatsApp`;
+}
+function sendCart(){
+  if (!CART.length) return;
+  const price = parseInt(CONFIG.prix) || 30;
+  let msg = `Salam ${CONFIG.brand} 👋\nBghit ncommandi had tableaux:\n\n`;
+  CART.forEach((item,i) => { msg += `${i+1}. ${item.titre} #${item.n} — ${item.src}\n`; });
+  msg += `\nTotal: ${CART.length} ${CART.length>1?'tableaux':'tableau'} · ${CART.length * price} dh`;
+  window.open(wa(msg), '_blank');
+}
+function toggleCart(){
+  const panel = document.getElementById('cartPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) renderCartPanel();
+}
+/* ===== 5) DOWNLOAD ===== */
+function doDownload(src, name){
+  fetch(src).then(r => r.blob()).then(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }).catch(() => {
+    const a = document.createElement('a');
+    a.href = src; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+}
+function downloadImg(el){
+  const p = el.closest('.print'); if (!p || !CUR) return;
+  const img = p.querySelector('img'); if (!img) return;
+  const ext = img.src.split('.').pop().split('?')[0];
+  doDownload(img.src, `moul-tableaux-${CUR.id}-${p.dataset.n}.${ext}`);
+}
+/* ===== 6) RENDERING ===== */
+function home(){
+  CUR = null;
+  document.title = `${CONFIG.brand} — Tableaux & Posters`;
+  const schemes = ['s-orange','s-blue','s-red'];
+  app.innerHTML = `<section class="hero">
+      <span class="eyebrow">Posters & Tableaux · Maroc</span>
+      <h1>${CONFIG.slogan}</h1>
+      <span class="ar">${esc(CONFIG.slogan_ar)}</span>
+      <div class="chips"><span>🚚 Livraison partout au Maroc</span><span>💵 Paiement à la livraison</span>${CONFIG.prix ? `<span>🏷️ À partir de ${esc(CONFIG.prix)}</span>` : ''}</div>
+    </section>`
+    + sec('Nos collections', 'مجموعاتنا', 'Choisis ta collection 👇')
+    + '<div class="stamps">' + COLLECTIONS.map((c,i) => `<a class="stamp ${schemes[i%3]}" href="#${esc(c.id)}">
+        <div class="paper"><div class="in">
+          <span class="den">${pad(i+1)}</span>
+          <div class="pic">${picture(c, c.cover || 1, c.titre)}</div>
+          <div class="band"><b>${esc(c.titre)}</b><span class="ar">${esc(c.ar)}</span><small>${c.count} tableaux</small></div>
+        </div></div>
+      </a>`).join('') + '</div>'
+    + ticket();
+}
+function gallery(c){
+  CUR = c;
+  document.title = `${c.titre} — ${CONFIG.brand}`;
+  const prix = c.prix !== undefined ? c.prix : CONFIG.prix;
+  let cards = '';
+  for (let n = 1; n <= c.count; n++){
+    cards += `<article class="print" data-n="${n}">
+      <span class="tape"></span><span class="tag">#${n}</span>
+      <div class="frame">${picture(c, n, `${c.titre} #${n}`)}</div>
+      <div class="meta"><span class="brand">${esc(CONFIG.brand)}</span>${prix ? `<span class="price">${esc(prix)}</span>` : ''}</div>
+      <div class="btns">
+        <button class="btn dl">${DL_ICON} Télécharger</button>
+        <button class="btn add">${PLUS_ICON} Ajouter</button>
+      </div>
+    </article>`;
+  }
+  app.innerHTML = sec(c.titre, c.ar, `${c.count} tableaux${prix ? ' · ' + prix : ''}`)
+    + `<div class="prints">${cards}</div>`
+    + `<p class="more"><a class="btn alt" href="#">‹ Toutes les collections</a></p>`;
+  updateAddBtns();
+}
+/* ===== 7) ROUTING ===== */
+function route(){
+  const c = COLLECTIONS.find(x => x.id === location.hash.slice(1));
+  document.getElementById('back').style.visibility = c ? 'visible' : 'hidden';
+  c ? gallery(c) : home();
+  window.scrollTo(0,0);
+}
+/* ===== 8) LIGHTBOX ===== */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+let lbN = 0;
+document.getElementById('lbClose').onclick = () => lb.classList.remove('open');
+lb.onclick = e => { if (e.target === lb) lb.classList.remove('open'); };
+document.getElementById('lbDl').onclick = () => {
+  if (!CUR || !lbImg.src) return;
+  const ext = lbImg.src.split('.').pop().split('?')[0];
+  doDownload(lbImg.src, `moul-tableaux-${CUR.id}-${lbN}.${ext}`);
+};
+/* ===== 9) EVENTS ===== */
+app.addEventListener('click', e => {
+  const dl = e.target.closest('.dl');
+  if (dl){ downloadImg(dl); return; }
+  const add = e.target.closest('.add');
+  if (add){
+    const p = add.closest('.print'), img = p.querySelector('img');
+    if (!CUR || !img) return;
+    const n = p.dataset.n;
+    const idx = CART.findIndex(i => i.id === CUR.id && i.n === n);
+    idx >= 0 ? removeFromCart(idx) : addToCart(CUR.id, n, img.src, CUR.titre);
+    return;
+  }
+  const f = e.target.closest('.frame');
+  if (f){
+    const p = f.closest('.print'), im = f.querySelector('img');
+    if (im){ lbN = p ? p.dataset.n : 0; lbImg.src = im.src; lb.classList.add('open'); }
+  }
+});
+document.getElementById('cartClose').onclick = toggleCart;
+document.getElementById('cartSend').onclick  = sendCart;
+document.getElementById('cartClear').onclick = clearCart;
+document.getElementById('cartFloat').onclick = toggleCart;
+document.getElementById('cartPanel').addEventListener('click', e => { if (e.target === e.currentTarget) toggleCart(); });
+document.getElementById('cartList').addEventListener('click', e => {
+  const rm = e.target.closest('.cart-rm');
+  if (rm) removeFromCart(Number(rm.dataset.idx));
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ lb.classList.remove('open'); toggleCartClose(); } });
+function toggleCartClose(){ const p = document.getElementById('cartPanel'); if (p.classList.contains('open')) p.classList.remove('open'); }
+/* ===== 10) INIT ===== */
+const items = (CONFIG.bandeau || []).concat(CONFIG.prix ? ['À partir de ' + CONFIG.prix] : []);
+const half = items.concat(items, items).map(t => `<span>${esc(t)}</span>`).join('');
+document.getElementById('topbar').innerHTML = `<div class="track">${half}${half}</div>`;
+document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(`Salam ${CONFIG.brand} 👋 bghit n3ref ktar 3la les tableaux.`));
+document.querySelectorAll('[data-ig]').forEach(a => a.href = CONFIG.instagram);
+document.getElementById('year').textContent = new Date().getFullYear();
+window.addEventListener('hashchange', route);
+renderCartBadge();
+route();
+</script>
+</body>
+</html>
