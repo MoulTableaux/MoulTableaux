@@ -37,28 +37,29 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 /* hero */
 .hero{text-align:center;padding:10px 20px 30px;max-width:1000px;margin:0 auto}
 .eyebrow{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:8px 22px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--blue)}
-.hero h1{font-family:'Archivo Black',sans-serif;font-size:clamp(38px,8vw,76px);line-height:1;margin:22px 0 10px;text-transform:uppercase}
+.hero h1{font-family:'Archivo Black',sans-serif;font-size:clamp(38px,8vw,72px);line-height:1;margin:22px 0 6px;text-transform:uppercase}
 .hero h1 em{font-style:normal;color:var(--red);background:linear-gradient(transparent 55%,#f2c48a 55%);padding:0 6px}
-.hero .ar{font-size:30px;color:var(--blue);margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
-.chips span{border:2px solid var(--blue);border-radius:30px;padding:8px 16px;font-weight:700;font-size:14px;background:#fff}
+.hero .ar{font-size:26px;color:var(--blue);margin:0}
+.info{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.info span{border:2px solid var(--blue);border-radius:30px;padding:7px 14px;font-weight:700;font-size:14px;background:#fff}
+.cta{margin-top:22px;background:var(--red);color:#fff;border:none;cursor:pointer;font-family:'Archivo Black',sans-serif;font-size:16px;text-transform:uppercase;padding:14px 26px;border-radius:30px;box-shadow:4px 4px 0 var(--blue)}
+.cta:hover{transform:translateY(-2px)}
 
 /* offres */
-.offres{margin:24px auto 0;max-width:720px;background:#fff;border:2px solid var(--blue);border-radius:14px;padding:16px;box-shadow:5px 5px 0 var(--red)}
-.offres h3{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--red);margin:0 0 12px;text-transform:uppercase}
-.offres .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.offre{background:#111;color:#fff;border-radius:12px;padding:14px 8px 12px;border:2px solid var(--orange);position:relative}
+.offres{margin:24px auto 0;max-width:720px;background:#fff;border:2px solid var(--blue);border-radius:14px;padding:18px;box-shadow:5px 5px 0 var(--red)}
+.offres .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.offre{background:#111;color:#fff;border-radius:12px;padding:16px 8px 12px;border:2px solid var(--orange);position:relative}
 .offre .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-family:'Reem Kufi',sans-serif;font-size:13px;padding:2px 12px;border-radius:20px;white-space:nowrap}
 .offre .qty{font-family:'Archivo Black',sans-serif;font-size:34px;color:var(--orange);line-height:1;margin-top:6px}
 .offre .sub{font-size:13px;font-weight:700;margin-top:4px}
 .offre .old{font-size:14px;color:#aaa;text-decoration:line-through;margin-top:8px}
 .offre .new{font-family:'Archivo Black',sans-serif;font-size:30px;line-height:1.1}
 .offre .new small{font-size:14px}
-.minimum{margin-top:12px;background:var(--blue);color:#fff;border-radius:8px;padding:9px;font-weight:700;font-size:15px}
-.minimum .arm{display:block;font-family:'Reem Kufi',sans-serif;font-size:17px;font-weight:500;margin-top:2px;color:#fff}
+.minimum{margin-top:14px;background:var(--blue);color:#fff;border-radius:8px;padding:10px;font-weight:700;font-size:15px}
+.minimum .arm{display:block;font-family:'Reem Kufi',sans-serif;font-size:17px;font-weight:500;margin-top:2px}
 
 /* sections */
-.sec{display:flex;align-items:center;gap:14px;max-width:1200px;margin:30px auto 18px;padding:0 20px;font-family:'Archivo Black',sans-serif;font-size:24px;text-transform:uppercase}
+.sec{display:flex;align-items:center;gap:14px;max-width:1200px;margin:34px auto 18px;padding:0 20px;font-family:'Archivo Black',sans-serif;font-size:24px;text-transform:uppercase;scroll-margin-top:20px}
 .sec::before,.sec::after{content:"";flex:1;border-top:3px dotted var(--red)}
 .sec small{font-family:'Reem Kufi',sans-serif;font-size:20px;color:var(--blue);text-transform:none}
 
@@ -94,7 +95,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 
 /* avis */
 .avis{max-width:1200px;margin:0 auto;padding:0 20px}
-.avis-row{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 14px;scroll-snap-type:x mandatory}
+.avis-row{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .avis-row img{height:360px;width:auto;flex:0 0 auto;border-radius:12px;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);scroll-snap-align:start;background:#fff;cursor:pointer}
 .avis-note{text-align:center;font-size:14px;color:#555;margin-top:4px}
 
@@ -118,12 +119,12 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .brand{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
 .price{font-family:'Archivo Black',sans-serif;font-size:18px;color:var(--red)}
 .size{width:100%;margin-top:8px;padding:8px;border:2px solid var(--blue);border-radius:8px;font-family:inherit;font-weight:700;background:#fff;color:var(--ink)}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;padding:10px 6px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.btn{border:none;cursor:pointer;font-family:inherit;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px}
 .btn svg{width:16px;height:16px;fill:currentColor}
-.btn.dl{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--red)}
-.btn.add{background:#fff;color:var(--blue);border:2px solid var(--blue)}
-.btn.add.on{background:var(--orange);border-color:var(--orange);color:#111}
+.btn.add{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:11px 8px;box-shadow:3px 3px 0 var(--blue)}
+.btn.add.on{background:#1e8e3e;box-shadow:none}
+.btn.dl{background:transparent;color:var(--blue);border:1px solid var(--blue);font-weight:500;font-size:13px;padding:8px}
 
 /* floats */
 .wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:50}
@@ -166,34 +167,28 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 #lbClose{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:40px;cursor:pointer}
 #lbDl{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;border:none;cursor:pointer;font-family:inherit;font-weight:700;padding:12px 22px;border-radius:30px;font-size:14px}
 
-footer{text-align:center;padding:30px 20px 100px;color:#666;font-size:13px}
+/* footer + FAQ */
+footer{text-align:center;padding:34px 20px 100px;color:#666;font-size:13px;margin-top:40px}
 footer b{color:var(--blue)}
+.faq{max-width:640px;margin:0 auto 24px;text-align:left}
+.faq h4{font-family:'Archivo Black',sans-serif;font-size:18px;color:var(--red);text-transform:uppercase;margin:0 0 12px;text-align:center}
+.faq details{background:#fff;border:2px solid var(--blue);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.faq summary{font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}
+.faq details p{margin:8px 0 0;color:#555;font-size:14px;line-height:1.6}
+.foot-slogan{font-family:'Archivo Black',sans-serif;font-size:16px;color:var(--ink);margin-bottom:8px;text-transform:uppercase}
+.foot-slogan em{font-style:normal;color:var(--red)}
 
 @media (max-width:520px){
   .logo img{height:84px}
+  .offres{padding:14px}
   .offres .grid{gap:8px}
   .offre .qty{font-size:28px} .offre .new{font-size:24px}
   .avis-row img{height:300px}
-}
-  .paper{
-  padding:14px !important;
-  -webkit-mask:none !important;
-  mask:none !important;
-  background-color:var(--white) !important;
-  background-image:
-    radial-gradient(circle,var(--paper) 5px,transparent 5.5px),
-    radial-gradient(circle,var(--paper) 5px,transparent 5.5px),
-    radial-gradient(circle,var(--paper) 5px,transparent 5.5px),
-    radial-gradient(circle,var(--paper) 5px,transparent 5.5px) !important;
-  background-size:20px 20px !important;
-  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y !important;
-  background-position:0 -10px,0 calc(100% - 10px),-10px 0,calc(100% - 10px) 0 !important;
-  box-shadow:0 6px 16px rgba(0,0,0,.12) !important;
+  .hero h1{font-size:44px}
 }
 </style>
 </head>
 <body>
-
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 .2A11.8 11.8 0 0 0 2 18.3L.4 24l5.9-1.5A11.8 11.8 0 1 0 12 .2z"/></symbol>
@@ -203,7 +198,6 @@ footer b{color:var(--blue)}
 </svg>
 
 <div class="topbar"><div class="track" id="topbar"></div></div>
-
 <header>
   <button class="back" id="back">← Retour</button>
   <a class="logo" href="#"><img src="logo.png" alt="Moul Tableaux"></a>
@@ -212,10 +206,27 @@ footer b{color:var(--blue)}
     <a id="waLink" href="#" target="_blank" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
   </div>
 </header>
-
 <main id="app"></main>
 
-<footer>© <span id="year"></span> <b>Moul Tableaux</b> · Posters & Tableaux · Maroc</footer>
+<footer>
+  <div class="faq">
+    <h4>Questions fréquentes</h4>
+    <details>
+      <summary>Kifach ncommandi ?</summary>
+      <p>Zid les tableaux li bghiti l panier (bouton « Ajouter au panier »). Mn b3d klik 3la l'icône dyal panier w 3la « Commander sur WhatsApp ». Ghadi nconfirmiw m3ak.</p>
+    </details>
+    <details>
+      <summary>Ch7al katakhod livraison ?</summary>
+      <p>Livraison = 30 dh partout au Maroc. Lakhlas kaydir f lblasa (paiement à la livraison).</p>
+    </details>
+    <details>
+      <summary>Wach kayn sur mesure ?</summary>
+      <p>Iyeh. Sift liya l'image wla l'fikra dyalk 3la WhatsApp, w ghadi ndirlek design personnalisé. Klik 3la « Commander Personaliser » taht.</p>
+    </details>
+  </div>
+  <div class="foot-slogan">Tes murs, ton <em>style</em>.</div>
+  © <span id="year"></span> <b>Moul Tableaux</b> · Posters & Tableaux · Maroc
+</footer>
 
 <button class="cart-float" id="cartFloat" aria-label="Panier">
   <svg><use href="#i-bag"/></svg>
@@ -260,8 +271,6 @@ const CONFIG = {
   minOrder: 3,
   delivery: 30,
   avis: ["avis/1.jpg", "avis/2.jpg", "avis/3.jpg", "avis/4.jpg", "avis/5.jpg", "avis/6.jpg", "avis/7.jpg", "avis/8.jpg"],
-  slogan: "Tes murs, ton <em>style</em>.",
-  slogan_ar: "حيطك، ستايلك.",
   bandeau: ["Livraison partout au Maroc","Paiement à la livraison","Tableaux personnalisés sur demande","🔥 10 tableaux 21×30 = 250 dh","🔥 5 tableaux 30×42 = 200 dh","Minimum commande : 3 tableaux"]
 };
 
@@ -287,8 +296,28 @@ function nextExt(img){
   img.dataset.i = i;
   img.src = img.src.replace(/\.[A-Za-z]+$/, "." + CONFIG.exts[i]);
 }
-function sec(txt, ar){
-  return '<div class="sec"><span>' + txt + (ar ? ' <small>' + ar + '</small>' : '') + '</span></div>';
+/* cover: cover/<id>.<ext>, sinon tswira 1 dyal collection */
+function coverImg(c){
+  return '<img src="cover/' + c.id + '.' + CONFIG.exts[0] + '" data-i="0" data-c="' + c.id + '" alt="' + c.title + '" loading="lazy" onerror="coverNext(this)">';
+}
+function coverNext(img){
+  let i = parseInt(img.dataset.i || "0", 10) + 1;
+  if (i < CONFIG.exts.length) {
+    img.dataset.i = i;
+    img.src = img.src.replace(/\.[A-Za-z]+$/, "." + CONFIG.exts[i]);
+    return;
+  }
+  img.onerror = null;
+  img.dataset.i = "0";
+  img.src = CONFIG.folder + "/" + img.dataset.c + "/1." + CONFIG.exts[0];
+  img.onerror = () => nextExt(img);
+}
+function sec(txt, ar, id){
+  return '<div class="sec"' + (id ? ' id="' + id + '"' : '') + '><span>' + txt + (ar ? ' <small>' + ar + '</small>' : '') + '</span></div>';
+}
+function goCollections(){
+  const el = $("collections");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function ticket(){
   const msg = "Salam Moul Tableaux 👋 Bghit tableau personnalisé (Personaliser). Hada howa l'design / l'fikra dyali:";
@@ -299,7 +328,7 @@ function ticket(){
 /* ---------- offres + avis ---------- */
 function offres(){
   const pS = CONFIG.packs.small, pL = CONFIG.packs.large;
-  return '<div class="offres"><h3>🔥 Offres spéciales</h3><div class="grid">' +
+  return '<div class="offres"><div class="grid">' +
     '<div class="offre"><span class="badge">عرض خاص</span><div class="qty">' + pS.qty + '</div><div class="sub">Tableaux ' + CONFIG.sizes.small.label + '</div><div class="old">' + pS.old + ' dh</div><div class="new">' + pS.price + ' <small>dh</small></div></div>' +
     '<div class="offre"><span class="badge">عرض خاص</span><div class="qty">' + pL.qty + '</div><div class="sub">Tableaux ' + CONFIG.sizes.large.label + '</div><div class="old">' + pL.old + ' dh</div><div class="new">' + pL.price + ' <small>dh</small></div></div>' +
     '</div><div class="minimum">⚠️ Minimum commande : ' + CONFIG.minOrder + ' tableaux<span class="arm">أقل طلب ' + CONFIG.minOrder + ' طابلوات</span></div></div>';
@@ -310,7 +339,7 @@ function avis(){
     '<img src="' + src + '" alt="Avis client ' + (i+1) + '" loading="lazy" onclick="openLb(this.src)" onerror="this.style.display=\'none\'">'
   ).join("");
   return sec("Avis clients", "آراء الزبناء") +
-    '<div class="avis"><div class="avis-row">' + imgs + '</div><div class="avis-note">⭐ Merci l les clients dyalna 🙏</div></div>';
+    '<div class="avis"><div class="avis-row">' + imgs + '</div><div class="avis-note">⭐ Merci l les clients dyalna 🙏 · Swipe bach tchouf les avis lakhrin</div></div>';
 }
 
 /* ---------- cart ---------- */
@@ -325,7 +354,6 @@ function addToCart(id, n, size, src, titre){
 }
 function removeFromCart(i){ const c = getCart(); c.splice(i, 1); setCart(c); }
 function clearCart(){ setCart([]); }
-
 function cartBreakdown(){
   const items = getCart();
   const nS = items.filter(i => i.size === "small").length;
@@ -340,7 +368,6 @@ function cartBreakdown(){
 }
 function cartSubtotal(){ return cartBreakdown().subtotal; }
 function cartTotal(){ const b = cartBreakdown(); return b.count ? b.subtotal + CONFIG.delivery : 0; }
-
 function renderCartBadge(){
   const n = getCart().length;
   $("cartBadge").textContent = n;
@@ -353,7 +380,7 @@ function updateAddBtns(){
     const btn = p.querySelector(".btn.add");
     const on = cartHas(id, n, size);
     btn.classList.toggle("on", on);
-    btn.innerHTML = on ? '✓ Ajouté' : '<svg><use href="#i-plus"/></svg> Ajouter';
+    btn.innerHTML = on ? '✓ Dans le panier' : '<svg><use href="#i-plus"/></svg> Ajouter au panier';
   });
 }
 function renderCartPanel(){
@@ -378,7 +405,6 @@ function renderCartPanel(){
     lines += '<div class="tot"><span>TOTAL</span><span>' + cartTotal() + ' dh</span></div>';
     $("cartTotal").innerHTML = lines;
   }
-  /* minimum */
   const manque = CONFIG.minOrder - c.length;
   const bloque = c.length > 0 && manque > 0;
   $("cartMin").classList.toggle("show", bloque);
@@ -421,14 +447,22 @@ function downloadImg(btn){
 /* ---------- pages ---------- */
 function home(){
   $("back").classList.remove("show");
-  let h = '<section class="hero"><span class="eyebrow">Posters & Tableaux · Maroc</span>' +
-    '<h1>' + CONFIG.slogan + '</h1><p class="ar">' + CONFIG.slogan_ar + '</p>' +
+  let h = '<section class="hero">' +
+    '<span class="eyebrow">Posters & Tableaux · Maroc</span>' +
+    '<h1>Offres <em>spéciales</em></h1>' +
+    '<p class="ar">عروض خاصة</p>' +
     offres() +
-    '<div class="chips"><span>🚚 Livraison ' + CONFIG.delivery + ' dh partout au Maroc</span><span>💵 Paiement à la livraison</span>' +
-    '<span>🏷️ 21×30 cm : ' + CONFIG.sizes.small.price + ' dh · 30×42 cm : ' + CONFIG.sizes.large.price + ' dh</span></div></section>';
-  h += sec("Collections", "المجموعات") + '<div class="stamps">';
+    '<div class="info">' +
+      '<span>21×30 cm : ' + CONFIG.sizes.small.price + ' dh</span>' +
+      '<span>30×42 cm : ' + CONFIG.sizes.large.price + ' dh</span>' +
+      '<span>🚚 Livraison ' + CONFIG.delivery + ' dh</span>' +
+      '<span>💵 Paiement à la livraison</span>' +
+    '</div>' +
+    '<button class="cta" onclick="goCollections()">Voir les collections ↓</button>' +
+  '</section>';
+  h += sec("Collections", "المجموعات", "collections") + '<div class="stamps">';
   COLLECTIONS.forEach(c => {
-    h += '<a class="stamp ' + c.color + '" href="#' + c.id + '"><div class="paper"><div class="in"><div class="den"><div class="pic">' + picture(c.id, 1, c.title) + '</div>' +
+    h += '<a class="stamp ' + c.color + '" href="#' + c.id + '"><div class="paper"><div class="in"><div class="den"><div class="pic">' + coverImg(c) + '</div>' +
          '<div class="band"><b>' + c.title + '</b><span>' + c.ar + '</span><i>' + c.count + ' designs</i></div></div></div></div></a>';
   });
   h += '</div>' + avis() + ticket();
@@ -437,16 +471,19 @@ function home(){
 }
 function gallery(c){
   $("back").classList.add("show");
-  let h = '<section class="hero" style="padding-bottom:10px"><span class="eyebrow">' + c.title + '</span><h1 style="font-size:clamp(30px,6vw,54px)">' + c.title + '</h1><p class="ar">' + c.ar + '</p>' +
-    '<div class="chips"><span>🏷️ ' + CONFIG.sizes.small.label + ' : ' + CONFIG.sizes.small.price + ' dh</span><span>🏷️ ' + CONFIG.sizes.large.label + ' : ' + CONFIG.sizes.large.price + ' dh</span><span>⚠️ Min. ' + CONFIG.minOrder + ' tableaux</span></div></section>';
+  let h = '<section class="hero" style="padding-bottom:10px"><span class="eyebrow">' + c.title + '</span>' +
+    '<h1 style="font-size:clamp(30px,6vw,54px)">' + c.title + '</h1><p class="ar">' + c.ar + '</p>' +
+    '<div class="info"><span>🏷️ ' + CONFIG.sizes.small.label + ' : ' + CONFIG.sizes.small.price + ' dh</span><span>🏷️ ' + CONFIG.sizes.large.label + ' : ' + CONFIG.sizes.large.price + ' dh</span><span>⚠️ Min. ' + CONFIG.minOrder + ' tableaux</span></div></section>';
   h += sec(c.count + " designs", "اختار لي بغيتي") + '<div class="prints">';
   for (let n = 1; n <= c.count; n++) {
     h += '<div class="print" data-id="' + c.id + '" data-n="' + n + '" data-t="' + c.title + '"><span class="tape"></span><span class="tag">#' + n + '</span>' +
       '<div class="frame" onclick="openLb(this.querySelector(\'img\').src)">' + picture(c.id, n, c.title + " #" + n) + '</div>' +
       '<div class="meta"><span class="brand">' + CONFIG.brand + '</span><span class="price">' + CONFIG.sizes.small.price + ' dh</span></div>' +
       '<select class="size" onchange="sizeChanged(this)"><option value="small">' + CONFIG.sizes.small.label + ' — ' + CONFIG.sizes.small.price + ' dh</option><option value="large">' + CONFIG.sizes.large.label + ' — ' + CONFIG.sizes.large.price + ' dh</option></select>' +
-      '<div class="btns"><button class="btn dl" onclick="downloadImg(this)"><svg><use href="#i-dl"/></svg> Télécharger</button>' +
-      '<button class="btn add" onclick="addBtn(this)"><svg><use href="#i-plus"/></svg> Ajouter</button></div></div>';
+      '<div class="btns">' +
+        '<button class="btn add" onclick="addBtn(this)"><svg><use href="#i-plus"/></svg> Ajouter au panier</button>' +
+        '<button class="btn dl" onclick="downloadImg(this)"><svg><use href="#i-dl"/></svg> Télécharger</button>' +
+      '</div></div>';
   }
   h += '</div>' + ticket();
   $("app").innerHTML = h;
