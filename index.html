@@ -90,6 +90,7 @@ main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:0 20px 90px}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .brand{font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .price{font-family:'Archivo Black',sans-serif;color:var(--blue);font-size:1rem}
+.size{width:100%;margin-top:10px;padding:8px 10px;border:1.5px solid var(--blue);background:#fff;color:var(--ink);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 .more{text-align:center;margin-top:36px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;background:var(--red);color:#fff;font-weight:700;font-size:.82rem;border:2px solid var(--blue);box-shadow:4px 4px 0 var(--blue);white-space:nowrap;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -125,6 +126,8 @@ main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:0 20px 90px}
 .cart-info small{color:var(--muted);font-size:.7rem}
 .cart-rm{background:var(--red);color:#fff;border:none;width:26px;height:26px;border-radius:50%;font-size:1rem;cursor:pointer;display:grid;place-items:center;flex-shrink:0;line-height:1;padding:0}
 .cart-empty{text-align:center;color:var(--muted);padding:30px 0;font-size:.88rem}
+.cart-total{padding:10px 18px 0;font-size:.85rem;line-height:1.8;text-align:right}
+.cart-total b{color:var(--blue)}
 .cart-foot{padding:14px 18px;border-top:2px dashed var(--red);display:flex;flex-direction:column;gap:8px}
 .cart-foot .btn{width:100%}
 footer{margin-top:auto;background:var(--blue);color:#fff;text-align:center;padding:22px 20px 26px;font-size:.78rem;line-height:1.9}
@@ -157,6 +160,7 @@ footer a{color:var(--orange);font-weight:700}
   .tag{font-size:.72rem;padding:4px 9px;top:-10px;left:-8px}
   .meta{margin-top:8px}
   .price{font-size:.9rem}
+  .size{font-size:.7rem;padding:6px 6px}
   .btns .btn{font-size:.66rem;padding:8px 3px;box-shadow:2px 2px 0 var(--blue);gap:3px}
   .btn.dl{box-shadow:2px 2px 0 var(--red)}
   .btn.add{box-shadow:2px 2px 0 var(--blue)}
@@ -214,6 +218,7 @@ footer a{color:var(--orange);font-weight:700}
       <button class="cart-close" id="cartClose">&times;</button>
     </div>
     <div class="cart-list" id="cartList"></div>
+    <div class="cart-total" id="cartTotal"></div>
     <div class="cart-foot">
       <button class="btn" id="cartSend">Commander via WhatsApp</button>
       <button class="btn alt" id="cartClear">Vider le panier</button>
@@ -226,17 +231,23 @@ footer a{color:var(--orange);font-weight:700}
   <button class="btn dl" id="lbDl"><svg><use href="#i-dl"/></svg> Télécharger</button>
 </div>
 <script>
+/* ===== 1) MA3LOMAT DYALEK ===== */
 const CONFIG = {
   brand: "Moul Tableaux",
   whatsapp: "212623391688",
   instagram: "https://www.instagram.com/moultableaux",
-  prix: "30 dh",
   folder: "image",
   exts: ["jpeg","jpg","png","webp","JPG","JPEG","PNG"],
+  sizes: {
+    small: { label: "21 × 30 cm", price: 30 },
+    large: { label: "30 × 42 cm", price: 50 }
+  },
+  delivery: 30,
   slogan: "Tes murs, ton <em>style</em>.",
   slogan_ar: "حيطك، ستايلك.",
   bandeau: ["Livraison partout au Maroc","Paiement à la livraison","Tableaux personnalisés sur demande"]
 };
+/* ===== 2) COLLECTIONS ===== */
 const COLLECTIONS = [
   { id:"anime",    titre:"Anime",            ar:"أنمي و رسوم",       count:100 },
   { id:"football", titre:"Football & Sport", ar:"كرة القدم و رياضة", count:100 },
@@ -245,6 +256,7 @@ const COLLECTIONS = [
   { id:"quotes",   titre:"Quotes & Vibes",   ar:"عبارات و تحفيز",    count:100 },
   { id:"girls",    titre:"For Girls",        ar:"للبنات",            count:100 }
 ];
+/* ===== 3) HELPERS ===== */
 const app = document.getElementById('app');
 let CUR = null;
 const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -254,6 +266,10 @@ const wa = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`
 const WA = '<svg><use href="#i-wa"/></svg>';
 const DL_ICON = '<svg><use href="#i-dl"/></svg>';
 const PLUS_ICON = '<svg><use href="#i-plus"/></svg>';
+const money = n => `${n} dh`;
+const priceOf = size => CONFIG.sizes[size].price;
+const FROM_PRICE = Math.min(...Object.values(CONFIG.sizes).map(s => s.price));
+const SIZE_OPTIONS = Object.entries(CONFIG.sizes).map(([k,s]) => `<option value="${k}">${s.label} — ${s.price} dh</option>`).join('');
 const picture = (c,n,alt) => `<img data-c="${esc(c.id)}" data-n="${n}" data-i="0" src="${esc(path(c.id,n,CONFIG.exts[0]))}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="nextExt(this)">`;
 function nextExt(el){
   const i = +el.dataset.i + 1;
@@ -269,17 +285,20 @@ const ticket = () => `<section class="ticket">
   <span class="ar">بغيتي طابلو بتصميم خاص ولا بصورتك؟ صيفط لينا فـ واتساب 🎨</span>
   <a class="btn" href="${esc(wa(`Salam ${CONFIG.brand} 👋 bghit tableau personnalisé b tswira / design dyali.`))}" target="_blank" rel="noopener">${WA} Commander sur mesure</a>
 </section>`;
+/* ===== 4) PANIER ===== */
 let CART = [];
 try { CART = JSON.parse(localStorage.getItem('mt_cart') || '[]'); } catch(e) { CART = []; }
 function saveCart(){ try { localStorage.setItem('mt_cart', JSON.stringify(CART)); } catch(e){} renderCartBadge(); }
-function cartHas(cId, n){ return CART.some(i => i.id === cId && i.n === n); }
-function addToCart(cId, n, src, titre){
-  if (cartHas(cId, n)) return;
-  CART.push({ id:cId, n:Number(n), src:src, titre:titre });
+function cartHas(cId, n, size){ return CART.some(i => i.id === cId && i.n === n && i.size === size); }
+function addToCart(cId, n, size, src, titre){
+  if (cartHas(cId, n, size)) return;
+  CART.push({ id:cId, n:Number(n), size:size, src:src, titre:titre });
   saveCart(); updateAddBtns(); renderCartPanel();
 }
 function removeFromCart(idx){ CART.splice(idx,1); saveCart(); updateAddBtns(); renderCartPanel(); }
 function clearCart(){ CART = []; saveCart(); updateAddBtns(); renderCartPanel(); }
+function cartSubtotal(){ return CART.reduce((sum,i) => sum + priceOf(i.size), 0); }
+function cartTotal(){ return cartSubtotal() + (CART.length ? CONFIG.delivery : 0); }
 function renderCartBadge(){
   const b = document.getElementById('cartBadge');
   if (!b) return;
@@ -289,8 +308,9 @@ function renderCartBadge(){
 function updateAddBtns(){
   if (!CUR) return;
   document.querySelectorAll('.print').forEach(p => {
-    const btn = p.querySelector('.add'); if (!btn) return;
-    const inCart = cartHas(CUR.id, p.dataset.n);
+    const btn = p.querySelector('.add'), sel = p.querySelector('.size');
+    if (!btn || !sel) return;
+    const inCart = cartHas(CUR.id, Number(p.dataset.n), sel.value);
     btn.innerHTML = inCart ? '✓ Ajouté' : PLUS_ICON + ' Ajouter';
     btn.classList.toggle('on', inCart);
   });
@@ -299,29 +319,33 @@ function renderCartPanel(){
   const list = document.getElementById('cartList');
   const cnt  = document.getElementById('cartCnt');
   const send = document.getElementById('cartSend');
+  const tot  = document.getElementById('cartTotal');
   if (!list) return;
   if (CART.length === 0){
     list.innerHTML = '<p class="cart-empty">Ton panier est vide 🎨<br>Sélectionne tes designs 👇</p>';
+    tot.innerHTML = '';
   } else {
     list.innerHTML = CART.map((item,i) => `
       <div class="cart-item">
         <img src="${esc(item.src)}" alt="" loading="lazy">
         <div class="cart-info">
           <b>${esc(item.titre)} #${item.n}</b>
-          <small>${esc(CONFIG.prix)}</small>
+          <small>${esc(CONFIG.sizes[item.size].label)} · ${money(priceOf(item.size))}</small>
         </div>
         <button class="cart-rm" data-idx="${i}">&times;</button>
       </div>`).join('');
+    tot.innerHTML = `Tableaux : ${money(cartSubtotal())}<br>Livraison : ${money(CONFIG.delivery)}<br><b>Total : ${money(cartTotal())}</b>`;
   }
   if (cnt)  cnt.textContent = `${CART.length} design${CART.length>1?'s':''}`;
   if (send) send.textContent = `Commander (${CART.length}) via WhatsApp`;
 }
 function sendCart(){
   if (!CART.length) return;
-  const price = parseInt(CONFIG.prix) || 30;
   let msg = `Salam ${CONFIG.brand} 👋\nBghit ncommandi had tableaux:\n\n`;
-  CART.forEach((item,i) => { msg += `${i+1}. ${item.titre} #${item.n} — ${item.src}\n`; });
-  msg += `\nTotal: ${CART.length} ${CART.length>1?'tableaux':'tableau'} · ${CART.length * price} dh`;
+  CART.forEach((item,i) => {
+    msg += `${i+1}. ${item.titre} #${item.n} — ${CONFIG.sizes[item.size].label} (${money(priceOf(item.size))})\n${item.src}\n`;
+  });
+  msg += `\nTableaux: ${money(cartSubtotal())}\nLivraison: ${money(CONFIG.delivery)}\nTOTAL: ${money(cartTotal())}`;
   window.open(wa(msg), '_blank');
 }
 function toggleCart(){
@@ -329,6 +353,7 @@ function toggleCart(){
   panel.classList.toggle('open');
   if (panel.classList.contains('open')) renderCartPanel();
 }
+/* ===== 5) DOWNLOAD ===== */
 function doDownload(src, name){
   fetch(src).then(r => r.blob()).then(blob => {
     const url = URL.createObjectURL(blob);
@@ -348,6 +373,7 @@ function downloadImg(el){
   const ext = img.src.split('.').pop().split('?')[0];
   doDownload(img.src, `moul-tableaux-${CUR.id}-${p.dataset.n}.${ext}`);
 }
+/* ===== 6) RENDERING ===== */
 function home(){
   CUR = null;
   document.title = `${CONFIG.brand} — Tableaux & Posters`;
@@ -356,13 +382,17 @@ function home(){
       <span class="eyebrow">Posters & Tableaux · Maroc</span>
       <h1>${CONFIG.slogan}</h1>
       <span class="ar">${esc(CONFIG.slogan_ar)}</span>
-      <div class="chips"><span>🚚 Livraison partout au Maroc</span><span>💵 Paiement à la livraison</span>${CONFIG.prix ? `<span>🏷️ À partir de ${esc(CONFIG.prix)}</span>` : ''}</div>
+      <div class="chips">
+        <span>🚚 Livraison ${money(CONFIG.delivery)} partout au Maroc</span>
+        <span>💵 Paiement à la livraison</span>
+        <span>🏷️ 21×30 cm : ${money(priceOf('small'))} · 30×42 cm : ${money(priceOf('large'))}</span>
+      </div>
     </section>`
     + sec('Nos collections', 'مجموعاتنا', 'Choisis ta collection 👇')
     + '<div class="stamps">' + COLLECTIONS.map((c,i) => `<a class="stamp ${schemes[i%3]}" href="#${esc(c.id)}">
         <div class="paper"><div class="in">
           <span class="den">${pad(i+1)}</span>
-          <div class="pic">${picture(c, c.cover || 1, c.titre)}</div>
+          <div class="pic">${picture(c, 1, c.titre)}</div>
           <div class="band"><b>${esc(c.titre)}</b><span class="ar">${esc(c.ar)}</span><small>${c.count} tableaux</small></div>
         </div></div>
       </a>`).join('') + '</div>'
@@ -371,20 +401,20 @@ function home(){
 function gallery(c){
   CUR = c;
   document.title = `${c.titre} — ${CONFIG.brand}`;
-  const prix = c.prix !== undefined ? c.prix : CONFIG.prix;
   let cards = '';
   for (let n = 1; n <= c.count; n++){
     cards += `<article class="print" data-n="${n}">
       <span class="tape"></span><span class="tag">#${n}</span>
       <div class="frame">${picture(c, n, `${c.titre} #${n}`)}</div>
-      <div class="meta"><span class="brand">${esc(CONFIG.brand)}</span>${prix ? `<span class="price">${esc(prix)}</span>` : ''}</div>
+      <div class="meta"><span class="brand">${esc(CONFIG.brand)}</span><span class="price">${money(priceOf('small'))}</span></div>
+      <select class="size" aria-label="Dimension">${SIZE_OPTIONS}</select>
       <div class="btns">
         <button class="btn dl">${DL_ICON} Télécharger</button>
         <button class="btn add">${PLUS_ICON} Ajouter</button>
       </div>
     </article>`;
   }
-  app.innerHTML = sec(c.titre, c.ar, `${c.count} tableaux${prix ? ' · ' + prix : ''}`)
+  app.innerHTML = sec(c.titre, c.ar, `${c.count} tableaux · 21×30 cm : ${money(priceOf('small'))} · 30×42 cm : ${money(priceOf('large'))}`)
     + `<div class="prints">${cards}</div>`
     + `<p class="more"><a class="btn alt" href="#">‹ Toutes les collections</a></p>`;
   updateAddBtns();
@@ -395,6 +425,7 @@ function route(){
   c ? gallery(c) : home();
   window.scrollTo(0,0);
 }
+/* ===== 7) LIGHTBOX ===== */
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
 let lbN = 0;
 document.getElementById('lbClose').onclick = () => lb.classList.remove('open');
@@ -404,16 +435,23 @@ document.getElementById('lbDl').onclick = () => {
   const ext = lbImg.src.split('.').pop().split('?')[0];
   doDownload(lbImg.src, `moul-tableaux-${CUR.id}-${lbN}.${ext}`);
 };
+/* ===== 8) EVENTS ===== */
+app.addEventListener('change', e => {
+  const sel = e.target.closest('.size');
+  if (!sel) return;
+  sel.closest('.print').querySelector('.price').textContent = money(priceOf(sel.value));
+  updateAddBtns();
+});
 app.addEventListener('click', e => {
   const dl = e.target.closest('.dl');
   if (dl){ downloadImg(dl); return; }
   const add = e.target.closest('.add');
   if (add){
-    const p = add.closest('.print'), img = p.querySelector('img');
+    const p = add.closest('.print'), img = p.querySelector('img'), size = p.querySelector('.size').value;
     if (!CUR || !img) return;
-    const n = p.dataset.n;
-    const idx = CART.findIndex(i => i.id === CUR.id && i.n === n);
-    idx >= 0 ? removeFromCart(idx) : addToCart(CUR.id, n, img.src, CUR.titre);
+    const n = Number(p.dataset.n);
+    const idx = CART.findIndex(i => i.id === CUR.id && i.n === n && i.size === size);
+    idx >= 0 ? removeFromCart(idx) : addToCart(CUR.id, n, size, img.src, CUR.titre);
     return;
   }
   const f = e.target.closest('.frame');
@@ -437,7 +475,8 @@ document.addEventListener('keydown', e => {
   const p = document.getElementById('cartPanel');
   if (p.classList.contains('open')) p.classList.remove('open');
 });
-const items = (CONFIG.bandeau || []).concat(CONFIG.prix ? ['À partir de ' + CONFIG.prix] : []);
+/* ===== 9) INIT ===== */
+const items = (CONFIG.bandeau || []).concat([`21×30 cm : ${money(priceOf('small'))} · 30×42 cm : ${money(priceOf('large'))}`]);
 const half = items.concat(items, items).map(t => `<span>${esc(t)}</span>`).join('');
 document.getElementById('topbar').innerHTML = `<div class="track">${half}${half}</div>`;
 document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(`Salam ${CONFIG.brand} 👋 bghit n3ref ktar 3la les tableaux.`));
