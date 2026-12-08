@@ -202,6 +202,20 @@ footer b{color:var(--blue)}
   }
 
 }
+  /* Masquer le téléchargement dans la galerie et la lightbox */
+.print .btn.dl,
+#lbDl {
+  display: none !important;
+}
+
+/* Le bouton Ajouter prend toute la largeur */
+.print .btns {
+  grid-template-columns: 1fr !important;
+}
+
+.print .btn.add {
+  width: 100%;
+}
 </style>
 </head>
 <body>
